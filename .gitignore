@@ -1,0 +1,8 @@
+*.conf
+*.key
+*.p12
+*.jks
+pass.txt
+signing/
+*.apk
+*.exe
