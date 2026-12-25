@@ -1,5 +1,5 @@
 using System; using System.Diagnostics; using System.Net; using System.Threading; using System.IO; using System.Collections.Generic;
-namespace RevanVpn {
+namespace VpnApp {
 class LinuxTunnel : ITunnel {
   static string Sh(string c){ var p=Process.Start(new ProcessStartInfo("bash","-c \""+c.Replace("\"","\\\"")+"\""){UseShellExecute=false,RedirectStandardOutput=true}); var o=p.StandardOutput.ReadToEnd(); p.WaitForExit(); if(p.ExitCode!=0) throw new Exception(c+" -> "+p.ExitCode); return o; }
   public void Up(string config){

@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace RevanVpn
+namespace VpnApp
 {
     /// <summary>
     /// Carries WireGuard's UDP packets inside an encrypted web connection (WebSocket over TLS, TCP port 443),

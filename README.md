@@ -1,4 +1,4 @@
-# Revan VPN
+# VPN
 
 A personal VPN that you run yourself: a WireGuard server on Azure, and a Windows program that connects to it. It also works on Wi-Fi that blocks normal VPN traffic.
 
@@ -11,7 +11,7 @@ This guide builds everything from zero. You don't need any server experience: yo
 ```mermaid
 flowchart LR
     phone[Phone<br>WireGuard app] -->|UDP 51820| server[Your Azure server]
-    laptop[Windows laptop<br>Revan VPN] -->|Fast: UDP| server
+    laptop[Windows laptop<br>VPN program] -->|Fast: UDP| server
     laptop -->|Web: TCP 443| server
     server --> internet((Internet))
 ```
@@ -119,10 +119,10 @@ The QR code contains the phone's private key, so don't screenshot or share it.
 
 ### Build the program
 
-1. Install [WireGuard for Windows](https://www.wireguard.com/install/). Revan VPN uses it to make the connection.
+1. Install [WireGuard for Windows](https://www.wireguard.com/install/). The VPN program uses it to make the connection.
 2. On this repository's page, click **Code**, then **Download ZIP**. Right-click the zip and choose **Extract All**.
 3. Open the `windows` folder and double-click `build.cmd`. It uses the C# compiler that comes with Windows, so there is nothing else to install.
-4. When it says `APP READY`, `RevanVPN.exe` is in the same folder.
+4. When it says `APP READY`, `VPN.exe` is in the same folder.
 
 Windows may warn you, because the program isn't signed. Click **More info**, then **Run anyway**.
 
@@ -137,7 +137,7 @@ Windows may warn you, because the program isn't signed. Click **More info**, the
    ```
 
 2. Copy the text from `[Interface]` to the end of the `PersistentKeepalive` line. It contains the laptop's private key, so don't share it.
-3. Open `RevanVPN.exe`, click **Yes** when Windows asks for permission, then click **Paste setup**.
+3. Open `VPN.exe`, click **Yes** when Windows asks for permission, then click **Paste setup**.
 4. Type `clear` in Cloud Shell.
 
 If the laptop's tunnel is already in the WireGuard app, you can copy the setup from there instead: select the tunnel, click **Edit**, press Ctrl+A and Ctrl+C, then click **Cancel**.
@@ -217,8 +217,8 @@ az group delete --name vpn-rg
 |---|---|
 | `server/` | Scripts to paste into Azure Cloud Shell |
 | `windows/` | Source code of the Windows program, in C# |
-| `windows/build.cmd` | Builds `RevanVPN.exe` on Windows |
-| `windows/RevanVPN.csproj` | Builds it with the .NET SDK instead: `dotnet build -c Release` |
+| `windows/build.cmd` | Builds `VPN.exe` on Windows |
+| `windows/VPN.csproj` | Builds it with the .NET SDK instead: `dotnet build -c Release` |
 | `windows/tests/` | Development tests for the connection code on a simulated Linux network. They expect tools and folders from the original test machine, so they won't run as they are |
 
 The web connection uses [wstunnel](https://github.com/erebe/wstunnel) on the server.

@@ -9,12 +9,12 @@ using System.Security.Principal;
 using System.ServiceProcess;
 using System.Threading;
 
-namespace RevanVpn
+namespace VpnApp
 {
     /// <summary>Runs the tunnel with WireGuard for Windows, as its own Windows service. Needs administrator rights.</summary>
     sealed class WindowsTunnel : ITunnel
     {
-        const string Name = "RevanVPN";
+        const string Name = "VPN-App";
         const string ServicePrefix = "WireGuardTunnel$";
         const int PatienceMs = 20000;
 
@@ -23,7 +23,7 @@ namespace RevanVpn
         static readonly string WireGuard = Path.Combine(ProgramDir, "wireguard.exe");
         static readonly string Wg = Path.Combine(ProgramDir, "wg.exe");
         static readonly string Folder =
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "RevanVPN");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "VPN-App");
         static readonly string ConfigFile = Path.Combine(Folder, Name + ".conf");
 
         public static bool Installed { get { return File.Exists(WireGuard) && File.Exists(Wg); } }

@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace RevanVpn
+namespace VpnApp
 {
     /// <summary>The one window: a big power button, what is happening, and how to connect. Same look as the phone app.</summary>
     sealed class MainForm : Form
@@ -32,7 +32,7 @@ namespace RevanVpn
             this.store = store;
             this.blocker = blocker;
 
-            Text = "Revan VPN";
+            Text = "VPN";
             Font = new Font("Segoe UI", 10);
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -215,7 +215,7 @@ namespace RevanVpn
 
         void RemoveServer()
         {
-            if (MessageBox.Show(this, "Remove your server from this app? You can paste its setup again later.", "Revan VPN",
+            if (MessageBox.Show(this, "Remove your server from this app? You can paste its setup again later.", "VPN",
                     MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
             {
                 store.Save(null);
@@ -248,7 +248,7 @@ namespace RevanVpn
             }
             e.Cancel = true;
             if (!stopping && MessageBox.Show(this, "Closing this window turns the VPN off. To keep it on, minimize the window "
-                    + "instead.\n\nTurn it off and close?", "Revan VPN", MessageBoxButtons.OKCancel) == DialogResult.OK)
+                    + "instead.\n\nTurn it off and close?", "VPN", MessageBoxButtons.OKCancel) == DialogResult.OK)
                 StopThen(Close);
         }
     }

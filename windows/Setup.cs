@@ -4,7 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 
-namespace RevanVpn
+namespace VpnApp
 {
     /// <summary>A WireGuard setup with one server, as made by the server's install script.</summary>
     sealed class Setup
